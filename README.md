@@ -1,47 +1,47 @@
-Robot Hareket Kontrolü & Odometry Subscriber (ROS)
+# Robot Motion Control & Odometry Subscriber (ROS)
 
-Bu paket, iki zorunlu görevi karşılayacak şekilde hazırlanmıştır:
+This package has been prepared to satisfy two mandatory tasks:
 
-## 1) Robot Hareket Kontrolü (Zorunlu)
+## 1) Robot Motion Control (Mandatory)
 
-Node, aşağıdaki davranışları sırasıyla uygular:
+The node performs the following behaviors in order:
 
-1. Robot **ileri doğru** hareket eder
-2. **5 saniye** sonra **durur**
-3. Olduğu yerde **90 derece** döner
-4. Tekrar **durur**
+1. The robot moves **forward**
+2. It **stops after 5 seconds**
+3. It **rotates 90 degrees** in place
+4. It **stops again**
 
-### Teknik Gereksinimler
-- `/cmd_vel` topic’i kullanılmaktadır
-- `geometry_msgs/Twist` mesajı yayınlanmaktadır
+### Technical Requirements
+- The `/cmd_vel` topic is used
+- A `geometry_msgs/Twist` message is published
 
-### Kullanılan Topic / Mesaj
+### Topics / Message Types
 - **Publish**: `/cmd_vel`
-- **Mesaj tipi**: `geometry_msgs/Twist`
+- **Message type**: `geometry_msgs/Twist`
 
-## 2) Odometry Subscriber (Zorunlu)
+## 2) Odometry Subscriber (Mandatory)
 
-Node, aşağıdaki topic’i dinleyerek robotun konum/orientasyon bilgisini terminale yazdırır:
+The node listens to the following topic and prints the robot’s position/orientation information to the terminal:
 
 - Topic: `/odom`
-- Mesaj tipi: `nav_msgs/Odometry`
+- Message type: `nav_msgs/Odometry`
 
-Terminale yazdırılan bilgiler:
+Information printed to the terminal:
 - **X**
 - **Y**
 - **Yaw (heading)**
 
-### Kullanılan Topic / Mesaj
+### Topics / Message Types
 - **Subscribe**: `/odom`
-- **Mesaj tipi**: `nav_msgs/Odometry`
+- **Message type**: `nav_msgs/Odometry`
 
-## Kurulum
+## Installation
 
-Bu proje bir ROS (catkin) paketi olarak tasarlanmıştır.
+This project is designed as a ROS (catkin) package.
 
 ```bash
 cd ~/catkin_ws/src
-# paketi buraya ekle (klonla / kopyala)
+# add the package here (clone / copy)
 cd ~/catkin_ws
 catkin_make
 source devel/setup.bash
